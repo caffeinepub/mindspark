@@ -1,0 +1,80 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-the-main-game-ui-with-a-home-start-screen-an-active-question-screen-a-results-feedback-screen-after-each-answer-and-a-level-map-screen-showing-locked-unlocked-levels-navigation-between-screens-should-reflect-current-player-progress-fetched-from-the-backend",
+      "featureTitle": "Build the main game UI with a Home/Start screen, an active Question screen, a Results/Feedback screen after each answer, and a Level Map screen showing locked/unlocked levels. Navigation between screens should reflect current player progress fetched from the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Navigation.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/pages/LevelMap.tsx",
+        "frontend/src/pages/Question.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-live-points-counter-and-progress-bar-toward-the-next-level-unlock-threshold-on-the-frontend-when-the-threshold-is-reached-show-a-level-up-modal-and-allow-the-player-to-proceed-to-the-new-level",
+      "featureTitle": "Implement a live points counter and progress bar toward the next level unlock threshold on the frontend. When the threshold is reached, show a 'Level Up!' modal and allow the player to proceed to the new level.",
+      "files": [
+        "frontend/src/components/LevelUpModal.tsx",
+        "frontend/src/components/PointsCounter.tsx",
+        "frontend/src/components/ProgressBar.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/pages/Question.tsx",
+        "frontend/src/utils/levelThresholds.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-bold-energetic-visual-theme-across-the-entire-app-use-vibrant-neon-on-dark-colors-electric-yellow-hot-pink-cyan-on-deep-navy-black-playful-rounded-typography-and-animated-ui-elements-including-bouncing-buttons-glowing-score-counters-and-particle-bursts-on-correct-answers",
+      "featureTitle": "Apply a bold, energetic visual theme across the entire app. Use vibrant neon-on-dark colors (electric yellow, hot pink, cyan on deep navy/black), playful rounded typography, and animated UI elements including bouncing buttons, glowing score counters, and particle bursts on correct answers.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AnimatedButton.tsx",
+        "frontend/src/components/GlowingText.tsx",
+        "frontend/src/components/LevelUpModal.tsx",
+        "frontend/src/components/ParticleBurst.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/pages/LevelMap.tsx",
+        "frontend/src/pages/Question.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

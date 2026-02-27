@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with OKLCH neon color system (dark navy background, neon green/pink/cyan/yellow accents), Poppins + Orbitron fonts, and custom keyframe animations for glow, bounce, float, particle burst, and level-up effects.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with neon color tokens, Poppins/Orbitron font families, custom border radii, neon box-shadow utilities, and animation keyframes.",
+  "frontend/src/utils/levelThresholds.ts": "Utility constants and functions for level unlock thresholds (levels 1–10), progress calculation, and level advancement checks.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations: fetching player state, getting questions by level, submitting answers, advancing levels, and initializing the player.",
+  "frontend/src/components/ParticleBurst.tsx": "Animated particle explosion component that triggers a confetti-style burst of colored particles when the `trigger` prop becomes true.",
+  "frontend/src/components/GlowingText.tsx": "Reusable neon glowing text component using Orbitron font with configurable color (green/pink/cyan/yellow) and CSS text-shadow glow effects.",
+  "frontend/src/components/AnimatedButton.tsx": "Reusable neon-styled button with hover scale/translate animations, active press effect, loading spinner, and four color variants (green/pink/cyan/yellow/ghost).",
+  "frontend/src/components/PointsCounter.tsx": "Animated points counter that smoothly counts up to the new value when points change, displayed with a lightning bolt icon and neon yellow styling.",
+  "frontend/src/components/ProgressBar.tsx": "Progress bar showing advancement toward the next level threshold, with a neon gradient fill, glow effect, and smooth CSS transition animations.",
+  "frontend/src/components/LevelUpModal.tsx": "Celebratory modal dialog that appears on level advancement, featuring a trophy icon, glowing \"LEVEL UP!\" heading, particle burst, and Play Now/View Map action buttons. Fixed `hideClose` → `showCloseButton={false}` to match the correct `DialogContent` prop API.",
+  "frontend/src/components/Navigation.tsx": "Sticky header navigation with Mindspark logo, Home/Play/Levels nav buttons, and live points + level badges in the top-right corner.",
+  "frontend/src/pages/Home.tsx": "Home screen displaying the Mindspark logo, player stats (level, points, questions answered), progress bar, and Start Playing/View Levels CTAs with a how-to-play section.",
+  "frontend/src/pages/Question.tsx": "Active game screen with question display, countdown timer, text answer input, submit button, correct/wrong feedback banners with particle effects, and level-up modal integration.",
+  "frontend/src/pages/LevelMap.tsx": "Visual level map grid showing all 10 levels as interactive nodes with locked/unlocked states, current level highlighting, hover play overlays, and point threshold labels.",
+  "frontend/src/App.tsx": "Root app component managing page navigation state (home/play/levels), rendering Navigation, page components, and footer with caffeine.ai attribution.",
+  "frontend/src/lib/utils.ts": "Utility function `cn` combining clsx and tailwind-merge for conditional class name merging."
+}

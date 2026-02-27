@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mindspark is a brain training game featuring math calculations, logic/trivia questions, a points system for correct answers, and level progression where players unlock new levels as they earn points.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Vibrant neon brain illustration with electric sparks and glowing outline on a dark background (mindspark-logo.dim_256x256.png)\n- Dark space and galaxy background with colorful floating geometric shapes and stars (game-bg.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-the-main-game-ui-with-a-home-start-screen-an-active-question-screen-a-results-feedback-screen-after-each-answer-and-a-level-map-screen-showing-locked-unlocked-levels-navigation-between-screens-should-reflect-current-player-progress-fetched-from-the-backend",
+      "title": "Build the main game UI with a Home/Start screen, an active Question screen, a Results/Feedback screen after each answer, and a Level Map screen showing locked/unlocked levels. Navigation between screens should reflect current player progress fetched from the backend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-live-points-counter-and-progress-bar-toward-the-next-level-unlock-threshold-on-the-frontend-when-the-threshold-is-reached-show-a-level-up-modal-and-allow-the-player-to-proceed-to-the-new-level",
+      "title": "Implement a live points counter and progress bar toward the next level unlock threshold on the frontend. When the threshold is reached, show a 'Level Up!' modal and allow the player to proceed to the new level.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-bold-energetic-visual-theme-across-the-entire-app-use-vibrant-neon-on-dark-colors-electric-yellow-hot-pink-cyan-on-deep-navy-black-playful-rounded-typography-and-animated-ui-elements-including-bouncing-buttons-glowing-score-counters-and-particle-bursts-on-correct-answers",
+      "title": "Apply a bold, energetic visual theme across the entire app. Use vibrant neon-on-dark colors (electric yellow, hot pink, cyan on deep navy/black), playful rounded typography, and animated UI elements including bouncing buttons, glowing score counters, and particle bursts on correct answers.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Math challenges (addition, subtraction, multiplication, division)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Fun brain teasers and logic questions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Points system for correct answers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Level progression - unlock new levels as you earn points with increasing difficulty",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create a backend actor that stores player progress including current level, total points, and answered questions. Provide endpoints to get player state, submit an answer (returning correctness and points earned), and advance to the next level.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a math challenge question generator on the backend. For each level, generate random arithmetic questions (addition, subtraction, multiplication, division) with difficulty scaling by level. Return the question text and validate the submitted numeric answer.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement a brain teaser and logic/trivia question bank on the backend with at least 30 questions spread across levels. Include a function to fetch a question for the current level and validate the answer.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "2d",
+  "projectName": "Mindspark",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

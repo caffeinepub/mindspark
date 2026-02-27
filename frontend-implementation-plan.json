@@ -1,0 +1,179 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Mindspark Brain Training Game - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Build main game UI with Home, Question, Results, and Level Map screens with navigation based on player progress",
+      "acceptanceCriteria": [
+        "Home screen displays the player's current level and total points.",
+        "Question screen shows the question, an input or option selector, a timer, and a submit button.",
+        "After submitting, a feedback banner shows 'Correct!' or 'Wrong – the answer was X' with points earned.",
+        "Level Map shows all levels as nodes, clearly marking locked vs unlocked.",
+        "Unlocking a new level triggers a visible celebration animation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create the Home/Start screen displaying current level, total points, and a 'Start Game' button. Fetch player state from backend on mount using React Query. Show vibrant neon styling with animated elements."
+        },
+        {
+          "path": "frontend/src/pages/Question.tsx",
+          "operation": "create",
+          "description": "Create the active Question screen with question text display, answer input field or multiple-choice selector, countdown timer, and submit button. Fetch question from backend based on current level. Include animated transitions and neon styling."
+        },
+        {
+          "path": "frontend/src/pages/Results.tsx",
+          "operation": "create",
+          "description": "Create the Results/Feedback screen showing whether the answer was correct or wrong, the correct answer if wrong, points earned, and a 'Next Question' or 'View Progress' button. Display with celebratory or encouraging animations based on correctness."
+        },
+        {
+          "path": "frontend/src/pages/LevelMap.tsx",
+          "operation": "create",
+          "description": "Create the Level Map screen displaying all 10+ levels as visual nodes. Mark locked levels with a lock icon and dimmed styling, unlocked levels with vibrant colors. Show current level highlighted. Include navigation to start a specific unlocked level."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create a navigation component with links to Home, Level Map, and current game state. Use neon-styled buttons with hover animations. Position as a header or side navigation bar."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Set up React Router with routes for Home (/), Question (/play), Results (/results), and LevelMap (/levels). Wire the Navigation component into the layout. Ensure all screens are accessible and navigation reflects player progress."
+        },
+        {
+          "path": "frontend/src/hooks/usePlayerState.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query to fetch and cache player state (current level, total points, answered questions) from backend. Provide methods to refetch after answer submission or level advancement."
+        },
+        {
+          "path": "frontend/src/hooks/useQuestion.tsx",
+          "operation": "create",
+          "description": "Create a custom hook to fetch a question for a given level from the backend using React Query. Return the question object (id, questionText, answer, points) and loading/error states."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitAnswer.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query mutation to submit an answer to the backend. Handle response (correct, pointsEarned) and trigger player state refetch. Provide loading and error states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement live points counter, progress bar toward next level threshold, and Level Up modal with celebration",
+      "acceptanceCriteria": [
+        "Points counter updates immediately after each correct answer.",
+        "A progress bar visually fills as points accumulate toward the next level threshold.",
+        "A 'Level Up!' modal appears when a level is unlocked with a celebratory design.",
+        "The player can dismiss the modal and choose to play the new level."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PointsCounter.tsx",
+          "operation": "create",
+          "description": "Create a live points counter component displaying total points with a glowing neon effect. Animate the counter increment using a spring or count-up animation when points change."
+        },
+        {
+          "path": "frontend/src/components/ProgressBar.tsx",
+          "operation": "create",
+          "description": "Create a progress bar component showing progress toward the next level unlock threshold. Calculate percentage based on current points and threshold. Use vibrant neon fill color with glow effect. Animate fill changes smoothly."
+        },
+        {
+          "path": "frontend/src/components/LevelUpModal.tsx",
+          "operation": "create",
+          "description": "Create a Level Up modal that appears when a new level is unlocked. Display celebratory text ('Level Up!'), the new level number, particle burst animation, and buttons to 'Play Now' or 'View Level Map'. Use neon styling and animated entrance."
+        },
+        {
+          "path": "frontend/src/utils/levelThresholds.ts",
+          "operation": "create",
+          "description": "Define a utility function or constant mapping each level (1-10+) to its unlock point threshold. Use increasing thresholds (e.g., level 2 = 100 points, level 3 = 250 points, etc.). Export for use in progress calculations."
+        },
+        {
+          "path": "frontend/src/pages/Question.tsx",
+          "operation": "modify",
+          "description": "Integrate PointsCounter and ProgressBar components into the Question screen header. After answer submission, check if the new total points meet the next level threshold. If so, trigger the LevelUpModal to appear."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Display the PointsCounter and ProgressBar on the Home screen to show player progress at a glance. Update when player state changes."
+        },
+        {
+          "path": "frontend/src/hooks/useAdvanceLevel.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query mutation to call the backend advanceLevel capability when the player unlocks a new level. Refetch player state after successful advancement."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply bold, energetic visual theme with neon-on-dark colors, playful typography, and animated UI elements including particle bursts",
+      "acceptanceCriteria": [
+        "Color palette consistently uses a dark background with 2-3 vibrant neon accent colors.",
+        "All interactive elements have hover and active animations.",
+        "Correct answers trigger a particle or confetti burst effect.",
+        "Typography is bold and highly legible throughout."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS custom properties for the neon color palette (electric yellow, hot pink, cyan, deep navy/black background). Set global body background to dark. Import and configure bold, rounded font families (e.g., 'Poppins', 'Montserrat'). Add base animation keyframes for glow, bounce, and pulse effects."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom neon colors (e.g., 'neon-yellow', 'neon-pink', 'neon-cyan', 'dark-navy'). Configure fontFamily to use bold, rounded typefaces. Add custom animation utilities for bouncing buttons, glowing text, and pulsing elements."
+        },
+        {
+          "path": "frontend/src/components/ParticleBurst.tsx",
+          "operation": "create",
+          "description": "Create a ParticleBurst component that triggers a confetti or particle explosion animation. Accept props for position, color palette, and trigger state. Use CSS animations or a lightweight animation library for the burst effect."
+        },
+        {
+          "path": "frontend/src/components/AnimatedButton.tsx",
+          "operation": "create",
+          "description": "Create a reusable AnimatedButton component with neon styling, rounded corners, and hover/active bounce animations. Use Tailwind classes and custom animations. Apply glow effect on hover."
+        },
+        {
+          "path": "frontend/src/pages/Results.tsx",
+          "operation": "modify",
+          "description": "Trigger the ParticleBurst component on the Results screen when the answer is correct. Position the burst at the center of the screen or near the feedback message. Use neon colors matching the theme."
+        },
+        {
+          "path": "frontend/src/components/GlowingText.tsx",
+          "operation": "create",
+          "description": "Create a GlowingText component for headings and important text elements. Apply neon glow effect using text-shadow and animations. Accept color and intensity props."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the app in a dark background container using the neon theme colors. Ensure all child components inherit the theme. Reference generated images as background assets using the workspace path frontend/public/assets/generated/game-bg.dim_1920x1080.png for the main app background."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Display the generated logo image (frontend/public/assets/generated/mindspark-logo.dim_256x256.png) at the top of the Home screen. Apply glow effect and scale animation. Use AnimatedButton for the 'Start Game' button and GlowingText for headings."
+        },
+        {
+          "path": "frontend/src/pages/Question.tsx",
+          "operation": "modify",
+          "description": "Style the Question screen with neon borders around the question text box, answer input, and submit button. Use AnimatedButton for the submit button. Add pulsing glow effect to the timer display."
+        },
+        {
+          "path": "frontend/src/pages/LevelMap.tsx",
+          "operation": "modify",
+          "description": "Style level nodes with neon glow for unlocked levels and dimmed grayscale for locked levels. Add hover animations to unlocked nodes. Use GlowingText for the screen title."
+        },
+        {
+          "path": "frontend/src/components/LevelUpModal.tsx",
+          "operation": "modify",
+          "description": "Apply neon border, glowing background, and animated entrance (scale + fade-in) to the Level Up modal. Use GlowingText for the 'Level Up!' heading and AnimatedButton for action buttons."
+        }
+      ]
+    }
+  ]
+}
